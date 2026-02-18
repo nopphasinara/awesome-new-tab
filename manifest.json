@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "My Custom New Tab",
+  "version": "1.0",
+  "description": "ปรับแต่งหน้า New Tab ด้วย Shortcut Grid ส่วนตัว",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "48": "icon.png"
+  }
+}

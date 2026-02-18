@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <style>
+        :root {
+            --bg: #201339;
+            --accent: #3b82f6;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --card-radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg);
+            /* background-image: radial-gradient(circle at top right, #1e1b4b, transparent), 
+                              radial-gradient(circle at bottom left, #1e1b4b, transparent); */
+            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem;
+        }
+
+        .container { width: 100%; max-width: 900px; }
+
+        /* Search Section */
+        .search-section { margin-bottom: 5rem; text-align: center; }
+        .search-title {
+            font-size: 2.2rem; font-weight: 700; margin-bottom: 2rem;
+            background: linear-gradient(to right, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .search-box {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px; padding: 0.5rem 0.5rem 0.5rem 2.2rem;
+            display: flex; align-items: center; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .search-input {
+            flex: 1; background: transparent; border: none; color: white;
+            font-size: 1.1rem; outline: none; padding: 0.8rem 0;
+        }
+        .search-btn {
+            background: var(--accent); border: none; color: white;
+            width: 3rem; height: 3rem; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Shortcut Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 2.5rem 2rem; width: 100%;
+        }
+
+        .shortcut-item-container {
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .shortcut-item-container:hover { transform: translateY(-5px); }
+        .shortcut-item-container.dragging { opacity: 0.4; }
+
+        .shortcut-link-wrapper { text-decoration: none; display: block; }
+
+        /* Card Preview - No Border */
+        .shortcut-card-preview {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: #111827;
+            background-size: cover;
+            background-position: top center;
+            border-radius: var(--card-radius);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            margin-bottom: 12px;
+        }
+
+        .card-overlay-hover {
+            position: absolute; inset: 0;
+            background: rgba(0,0,0,0.2);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .shortcut-item-container:hover .card-overlay-hover { opacity: 1; }
+
+        /* Info Outer - Outside the card */
+        .shortcut-info-outer {
+            display: flex; align-items: center; gap: 8px;
+            padding: 0 4px;
+        }
+        .mini-favicon { 
+            width: 16px; height: 16px; 
+            border-radius: 4px; 
+            object-fit: contain;
+        }
+        .site-name-outer { 
+            font-size: 0.9rem; font-weight: 500; 
+            color: var(--text-muted); 
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            transition: color 0.2s;
+        }
+        .shortcut-item-container:hover .site-name-outer { color: white; }
+
+        /* Actions - Moved outside/adjusted */
+        .card-actions-outer {
+            position: absolute; top: 8px; right: 8px;
+            display: flex; gap: 4px; opacity: 0; transition: opacity 0.2s;
+        }
+        .shortcut-item-container:hover .card-actions-outer { opacity: 1; }
+
+        .edit-btn-action, .delete-btn-action {
+            border: none; padding: 6px; border-radius: 8px; cursor: pointer; color: white;
+            display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.5);
+        }
+        .edit-btn-action:hover { background: var(--accent); }
+        .delete-btn-action:hover { background: #ef4444; }
+
+        /* Others */
+        .fab {
+            position: fixed; bottom: 2.5rem; right: 2.5rem;
+            background: #1f2937; color: white; width: 3.5rem; height: 3.5rem;
+            border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .fab:hover { background: var(--accent); transform: scale(1.1); }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 100;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: #111827; padding: 2.2rem; border-radius: 28px;
+            width: 100%; max-width: 420px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .input-field {
+            width: 100%; background: #1f2937; border: 1px solid #374151;
+            padding: 1rem; border-radius: 14px; color: white; margin: 0.5rem 0 1.2rem; outline: none;
+        }
+        .custom-file-upload {
+            display: block; width: 100%; padding: 1rem; background: #1f2937;
+            border: 2px dashed #374151; border-radius: 14px; text-align: center;
+            cursor: pointer; color: var(--text-muted); margin-bottom: 1.5rem;
+        }
+        #siteIcon { display: none; }
+        #imagePreviewContainer { width: 100%; text-align: center; margin-bottom: 1.5rem; }
+        #imagePreview { width: 120px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent); }
+        .btn-primary { width: 100%; padding: 1.1rem; background: var(--accent); border: none; border-radius: 14px; color: white; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="search-section">
+            <h1 class="search-title">สวัสดี วันนี้ค้นหาอะไรดี?</h1>
+            <div class="search-box">
+                <input type="text" id="aiInput" class="search-input" placeholder="ถาม AI หรือค้นหาข้อมูล..." autofocus>
+                <button id="sendAi" class="search-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+        <div id="shortcutGrid" class="grid"></div>
+    </div>
+
+    <button id="openModal" class="fab">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 1.5rem; font-weight: 700;">เพิ่มทางลัด</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">ชื่อเว็บไซต์</p>
+            <input type="text" id="siteName" class="input-field">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">URL</p>
+            <input type="text" id="siteUrl" class="input-field">
+            <label for="siteIcon" class="custom-file-upload">เลือกรูปภาพ Cover</label>
+            <input type="file" id="siteIcon" accept="image/*">
+            <div id="imagePreviewContainer" style="display: none;">
+                <img id="imagePreview" src="" alt="Preview">
+            </div>
+            <button id="saveShortcut" class="btn-primary">บันทึกข้อมูล</button>
+            <button id="closeModal" style="background:none; border:none; color:var(--text-muted); width:100%; margin-top:1rem; cursor:pointer;">ยกเลิก</button>
+        </div>
+    </div>
+
+    <script src="newtab.js"></script>
+</body>
+</html>
