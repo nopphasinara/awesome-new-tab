@@ -32,7 +32,7 @@ function redirectToAI() {
     const input = document.getElementById('aiInput');
     const prompt = input.value.trim();
     if (prompt) {
-        window.location.href = `https://www.google.com/search?q=${encodeURIComponent(prompt)}`;
+        window.location.href = `https://www.google.com/search?q=${encodeURIComponent(prompt)}&udm=50`;
     }
 }
 

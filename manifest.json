@@ -1,7 +1,5 @@
 {
-  "manifest_version": 3,
-  "name": "My Custom New Tab",
-  "version": "1.0",
+  "name": "Awesome New Tab",
   "description": "ปรับแต่งหน้า New Tab ด้วย Shortcut Grid ส่วนตัว",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
@@ -10,6 +8,16 @@
     "storage"
   ],
   "icons": {
-    "48": "icon.png"
-  }
+    "225": "icon.png"
+  },
+  "manifest_version": 3,
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "majamikunil@gmail.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "version": "1.0"
 }
