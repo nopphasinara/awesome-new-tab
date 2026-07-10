@@ -1,23 +1,28 @@
 {
+  "manifest_version": 3,
   "name": "Awesome New Tab",
+  "version": "1.0.1",
   "description": "ปรับแต่งหน้า New Tab ด้วย Shortcut Grid ส่วนตัว",
-  "chrome_url_overrides": {
-    "newtab": "newtab.html"
-  },
   "permissions": [
     "storage"
   ],
-  "icons": {
-    "225": "icon.png"
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
   },
-  "manifest_version": 3,
+  "action": {
+    "default_title": "Awesome New Tab",
+    "default_icon": "icon.png"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "majamikunil@gmail.com",
+      "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
-  },
-  "version": "1.0"
+  }
 }

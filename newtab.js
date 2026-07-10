@@ -24,7 +24,7 @@ const storage = {
 let shortcuts = [];
 let draggedItemIndex = null;
 let editingShortcutId = null;
-let customImageData = null; 
+let customImageData = null;
 const gridEl = document.getElementById('shortcutGrid');
 
 // Redirect to AI Search
@@ -51,11 +51,11 @@ async function loadShortcuts() {
 function render() {
     if (!gridEl) return;
     gridEl.innerHTML = '';
-    
+
     shortcuts.forEach((item, index) => {
         let domain = "";
         try { domain = new URL(item.url).hostname; } catch (e) { domain = item.url; }
-        
+
         // Screenshot service for fallback
         const screenshotUrl = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(item.url)}?w=400`;
         const previewImg = item.customIcon || screenshotUrl;
@@ -65,25 +65,7 @@ function render() {
         container.setAttribute('draggable', true);
         container.setAttribute('data-index', index);
 
-        container.innerHTML = `
-            <a href="${item.url}" class="shortcut-link-wrapper">
-                <div class="shortcut-card-preview" style="background-image: url('${previewImg}')">
-                    <div class="card-overlay-hover"></div>
-                </div>
-                <div class="shortcut-info-outer">
-                    <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" class="mini-favicon" alt="">
-                    <span class="site-name-outer">${item.name}</span>
-                </div>
-            </a>
-            <div class="card-actions-outer">
-                <button class="edit-btn-action" title="แก้ไข">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                </button>
-                <button class="delete-btn-action" title="ลบ">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
-                </button>
-            </div>
-        `;
+        container.innerHTML = '<a href="${item.url}" class="shortcut-link-wrapper"><div class="shortcut-card-preview" style="background-image: url(\'${previewImg}\')"><div class="card-overlay-hover"></div></div><div class="shortcut-info-outer"><img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" class="mini-favicon" alt=""><span class="site-name-outer">${item.name}</span></div></a><div class="card-actions-outer"><button class="edit-btn-action" title="แก้ไข"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button><button class="delete-btn-action" title="ลบ"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg></button></div>';
 
         container.querySelector('.edit-btn-action').addEventListener('click', (e) => {
             e.preventDefault();
